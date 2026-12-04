@@ -1,0 +1,344 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Teman Tumbuh</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap">
+<style>
+/* Layout: satu kolom ala kartu panduan saku, dibaca kader di ponsel saat penyuluhan. Aksen kuning hanya untuk tombol dan penanda usia koreksi. */
+:root{
+  --bg:#F5F6FC; --surface:#FFFFFF; --fg:#1B2347; --muted:#586088; --line:#DDE0F0;
+  --teal:#3A4FB0; --teal-soft:#E4E8FA; --peach:#FFEBC2; --peach-ink:#7A4E00; --sun:#F2A93B; --sun-ink:#3A2600; --leaf:#3FA66B;
+  --alert:#B3261E; --alert-soft:#FCE8E6; --ok:#1E7A46; --ok-soft:#E3F4EA;
+  --font-display:"Fredoka","Trebuchet MS",system-ui,sans-serif;
+  --font-body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12162E; --surface:#1C2245; --fg:#E8EAFB; --muted:#A4ABD6; --line:#2F3763;
+  --teal:#A7B4FF; --teal-soft:#26305F; --peach:#4A3A12; --peach-ink:#FFD98A; --sun:#F2A93B; --sun-ink:#3A2600; --leaf:#6FD39A;
+  --alert:#FF9C94; --alert-soft:#3A1E1C; --ok:#7BD7A0; --ok-soft:#173326; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12162E; --surface:#1C2245; --fg:#E8EAFB; --muted:#A4ABD6; --line:#2F3763;
+  --teal:#A7B4FF; --teal-soft:#26305F; --peach:#4A3A12; --peach-ink:#FFD98A; --sun:#F2A93B; --sun-ink:#3A2600; --leaf:#6FD39A;
+  --alert:#FF9C94; --alert-soft:#3A1E1C; --ok:#7BD7A0; --ok-soft:#173326; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--font-body);margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+.wrap{max-width:720px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-display);line-height:1.2;text-wrap:balance;margin:0}
+h2{font-size:1.45rem;margin-bottom:6px}
+h3{font-size:1.1rem}
+p{margin:0 0 12px}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.top{margin-top:0;margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px));
+  background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:20}
+.top .in{max-width:1040px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;padding-block:10px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:600;font-size:1.2rem;color:var(--fg);text-decoration:none}
+.logo i{width:34px;height:34px;border-radius:10px 10px 10px 3px;background:var(--teal);color:var(--surface);display:grid;place-items:center;font-style:normal;font-size:1rem}
+.logo span b{color:var(--teal);font-weight:600}
+.top nav{display:flex;gap:4px;overflow-x:auto;min-width:0;scrollbar-width:none;flex:1 1 100%}
+.top nav a{white-space:nowrap;text-decoration:none;color:var(--muted);padding:6px 14px;border-radius:8px;font-weight:700;font-size:.92rem}
+.top nav a:hover{color:var(--fg)}
+.top nav a[aria-current="true"]{background:var(--teal-soft);color:var(--teal);border-radius:8px}
+@media(min-width:760px){.top nav{flex:0 1 auto}}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:30}
+.hero{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:1.15fr 1fr;gap:24px;align-items:center;padding-block:44px 24px}
+.hero .txt{display:grid;gap:14px;justify-items:start;min-width:0}
+.pill{background:var(--peach);color:var(--peach-ink);font-weight:800;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:8px}
+.hero h1{font-size:clamp(2rem,6vw,3rem)}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero p{color:var(--muted);max-width:46ch;margin:0}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.cta a{text-decoration:none;font-weight:800;padding:12px 26px;border-radius:12px;border:2px solid var(--teal)}
+.cta .p{background:var(--teal);color:var(--surface)}
+.cta .o{color:var(--teal);background:transparent}
+.hero svg{width:100%;max-width:420px;height:auto;justify-self:center}
+@media(max-width:700px){.hero{grid-template-columns:1fr;padding-block:28px 8px}.hero svg{max-width:300px;order:-1}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:18px}
+.cards .c{background:var(--surface);border-radius:20px 20px 20px 6px;padding:20px;border:1px solid var(--line);display:grid;gap:8px;align-content:start}
+.cards .c div{display:flex;align-items:center;gap:10px}
+.cards .n{width:30px;height:30px;border-radius:9px;background:var(--teal-soft);color:var(--teal);display:grid;place-items:center;font-weight:800;font-size:.9rem;flex:none}
+.cards .c:nth-child(2) .n{background:var(--peach);color:var(--peach-ink)}
+.cards p{margin:0;font-size:.92rem;color:var(--muted)}
+h2.mid{text-align:center}
+video{width:100%;max-width:100%;border-radius:12px;background:#000;display:block;aspect-ratio:16/9}
+section{padding-top:32px;scroll-margin-top:72px}
+.lead{color:var(--muted)}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stack{display:grid;gap:14px}
+label{display:grid;gap:4px;font-weight:700;font-size:.92rem}
+input,select{font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);width:100%;min-width:0}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+button{font:inherit;font-weight:700;cursor:pointer;border-radius:10px;border:0;padding:11px 18px}
+.btn{background:var(--sun);color:var(--sun-ink)}
+.result{margin-top:14px;padding:14px;border-radius:12px;background:var(--teal-soft);display:none}
+.result.on{display:block}
+.result .big{font-family:var(--font-display);font-size:1.7rem;color:var(--teal)}
+.note{font-size:.88rem;color:var(--muted)}
+.steps{counter-reset:s;display:grid;gap:10px;padding:0;margin:0;list-style:none}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
+.steps li::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--teal);color:var(--surface);display:grid;place-items:center;font-family:var(--font-display);font-weight:600}
+.steps b{display:block}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:14px 0}
+.tabs button{background:var(--surface);border:1px solid var(--line);color:var(--fg);white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--teal);color:var(--surface);border-color:var(--teal)}
+.act{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.act:first-child{border:0;padding:0;margin:0}
+.tag{display:inline-block;font-size:.76rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 10px;border-radius:999px;margin-bottom:6px}
+.tag.s{background:var(--teal-soft);color:var(--teal)}
+.tag.m{background:var(--sun);color:var(--sun-ink)}
+.act ol{margin:6px 0 8px;padding-left:20px}
+.why{font-size:.9rem;color:var(--muted)}
+.safe{background:var(--ok-soft);border-radius:10px;padding:10px 14px;margin-top:14px;font-size:.92rem}
+.alert{background:var(--alert-soft);border:1px solid var(--alert);border-radius:14px;padding:18px}
+.alert h2{color:var(--alert)}
+.alert ul,.box ul{margin:8px 0 0;padding-left:20px}
+.check{display:grid;gap:8px}
+.check label{grid-template-columns:24px 1fr;font-weight:600;align-items:start;gap:10px}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--teal)}
+.score{font-family:var(--font-display);font-size:1.3rem;margin-top:12px}
+.q{margin-top:16px}
+.q p{font-weight:700;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);color:var(--fg);margin-bottom:8px;font-weight:600}
+.opt.right{background:var(--ok-soft);border-color:var(--ok)}
+.opt.wrong{background:var(--alert-soft);border-color:var(--alert)}
+.fb{font-size:.9rem;margin-top:4px;color:var(--muted)}
+footer{margin-top:40px;font-size:.88rem;color:var(--muted)}
+footer ul{padding-left:18px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+
+<header class="top"><div class="in">
+  <a class="logo" href="#beranda"><i>T</i><span>Teman <b>Tumbuh</b></span></a>
+  <nav aria-label="Menu utama" id="menu">
+    <a href="#beranda" aria-current="true">Beranda</a><a href="#bblr">BBLR</a><a href="#usia">Usia Koreksi</a><a href="#stimulasi">Stimulasi</a><a href="#video">Video</a><a href="#rujuk">Tanda Bahaya</a><a href="#lembar">Lembar Kader</a><a href="#kuis">Kuis Kader</a>
+  </nav>
+</div></header>
+
+<main>
+<section class="hero" id="beranda" style="padding-inline:0">
+  <div class="txt">
+    <span class="pill">Edukasi kader Posyandu</span>
+    <h1>Halo, Selamat Datang di <em>Teman Tumbuh</em></h1>
+    <p>Media edukasi untuk membantu kader Posyandu memberi stimulasi sensorik dan motorik kepada bayi dan anak dengan riwayat Berat Badan Lahir Rendah (BBLR), agar tumbuh kembangnya terpantau dan terbantu.</p>
+    <div class="cta"><a class="p" href="#usia">Mulai Sekarang</a><a class="o" href="#kuis">Coba Kuis</a></div>
+  </div>
+  <svg viewBox="0 0 420 360" role="img" aria-label="Ilustrasi bayi berselimut dengan tunas dan bar pertumbuhan">
+  <path d="M70 200C50 110 130 40 220 48c100 8 160 70 140 160-18 80-100 116-180 104C110 302 84 264 70 200z" fill="var(--teal-soft)"/>
+  <rect x="110" y="196" width="190" height="104" rx="34" fill="var(--teal)"/>
+  <path d="M130 232h150M130 258h150" stroke="var(--surface)" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" opacity=".7"/>
+  <circle cx="205" cy="152" r="54" fill="#FFD3BE"/>
+  <path d="M151 146a54 52 0 0 1 108 0z" fill="var(--sun)"/>
+  <circle cx="205" cy="92" r="8" fill="var(--sun)"/>
+  <path d="M184 160q8 7 16 0M212 160q8 7 16 0" stroke="#7A4B3A" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M195 180q10 8 20 0" stroke="#C0654A" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <circle cx="172" cy="176" r="8" fill="#FFA58C" opacity=".6"/><circle cx="238" cy="176" r="8" fill="#FFA58C" opacity=".6"/>
+  <g transform="translate(318 300)"><path d="M0 0V-92" stroke="var(--leaf)" stroke-width="6" stroke-linecap="round"/>
+    <path d="M0-52c-34-2-46-26-42-44 30 0 46 16 42 44z" fill="var(--leaf)"/><path d="M0-72c30-4 44-26 40-42-28 0-44 14-40 42z" fill="var(--leaf)" opacity=".8"/></g>
+  <g fill="var(--sun)"><rect x="52" y="252" width="22" height="48" rx="6"/></g>
+  <rect x="82" y="228" width="22" height="72" rx="6" fill="var(--teal)" opacity=".55"/>
+  <rect x="112" y="206" width="0" height="0"/>
+  <rect x="244" y="40" width="150" height="34" rx="9" fill="var(--surface)"/>
+  <text x="319" y="62" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="14" fill="var(--teal)">Usia koreksi 2,0 bln</text>
+</svg>
+</section>
+<div class="wrap">
+<section id="apa" style="padding-top:20px">
+  <h2 class="mid">Apa Saja yang Ada di Sini?</h2>
+  <div class="cards">
+    <div class="c"><div><span class="n">1</span><h3>Apa itu usia koreksi?</h3></div><p>Cara menyesuaikan usia bayi prematur agar tahap perkembangannya dinilai dengan adil. Dipakai sampai anak 24 bulan.</p></div>
+    <div class="c"><div><span class="n">2</span><h3>Mengapa BBLR perlu stimulasi?</h3></div><p>Bayi dengan berat lahir kurang dari 2.500 gram berisiko tumbuh kembangnya terlambat, sehingga perlu dipantau dan dirangsang sejak dini.</p></div>
+    <div class="c"><div><span class="n">3</span><h3>Cara memberi stimulasi?</h3></div><p>Kegiatan sensorik dan motorik sederhana per tahap usia koreksi yang bisa diajarkan kader kepada ibu dan dilakukan di rumah.</p></div>
+  </div>
+</section>
+
+<section id="bblr">
+  <h2>Pengertian BBLR</h2>
+  <div class="box stack">
+    <p style="margin:0"><b>Bayi Berat Lahir Rendah (BBLR)</b> adalah bayi yang lahir dengan berat badan kurang dari 2.500 gram, berapa pun usia kehamilannya.</p>
+    <div class="row">
+      <div class="box" style="background:var(--peach)"><h3>Lahir prematur</h3><p class="note" style="margin:6px 0 0;color:var(--peach-ink)">Usia kehamilan kurang dari 37 minggu. Perlu dihitung usia koreksinya.</p></div>
+      <div class="box" style="background:var(--teal-soft)"><h3>Cukup bulan, berat kecil</h3><p class="note" style="margin:6px 0 0">Usia kehamilan cukup bulan. Usia koreksi tidak diperlukan.</p></div>
+    </div>
+    <p style="margin:0">Organ tubuh bayi BBLR belum matang sehingga lebih mudah sakit dan perkembangan geraknya berisiko terlambat bila tidak dirangsang. Jaga bayi tetap hangat (termasuk kontak kulit dengan ibu), susui sesering yang dibutuhkan, timbang rutin di Posyandu, dan beri stimulasi sesuai usia koreksi.</p>
+  </div>
+</section>
+
+<section id="usia">
+  <h2>Hitung usia koreksi</h2>
+  <p class="lead">Bayi lahir prematur dinilai tumbuh kembangnya dengan usia koreksi, bukan usia sejak lahir. Hasil ini menentukan tahap stimulasi yang dipilih di bawah.</p>
+  <form class="box stack" id="fk" novalidate>
+    <div class="row">
+      <label for="tgl">Tanggal lahir<input type="date" id="tgl"></label>
+      <label for="ga">Usia kehamilan saat lahir (minggu)<input type="number" id="ga" min="24" max="42" inputmode="numeric" placeholder="mis. 32"></label>
+    </div>
+    <button class="btn" type="submit">Hitung</button>
+    <div class="result" id="hasil" aria-live="polite"></div>
+    <p class="note" style="margin:0">Rumus: usia sejak lahir dikurangi (40 minggu dikurangi usia kehamilan saat lahir). Usia koreksi dipakai sampai anak 24 bulan. Bayi BBLR yang lahir cukup bulan tidak perlu dikoreksi. Usia kehamilan ada di Buku KIA atau Buku KIA Khusus Bayi Kecil.</p>
+  </form>
+</section>
+
+<section id="langkah">
+  <h2>Lima langkah edukasi kader</h2>
+  <p class="lead">Urutan kerja saat bertemu ibu atau pengasuh di meja Posyandu atau kunjungan rumah.</p>
+  <ol class="steps box">
+    <li><div><b>Sapa dan lihat buku</b>Minta Buku KIA (dan Buku KIA Khusus Bayi Kecil bila ada). Catat berat lahir dan usia kehamilan.</div></li>
+    <li><div><b>Hitung usia koreksi</b>Pakai kalkulator di atas, lalu pilih tahap stimulasi yang sesuai.</div></li>
+    <li><div><b>Tunjukkan satu atau dua kegiatan</b>Pilih yang paling mudah dilakukan di rumah. Peragakan pada bayi dengan izin ibu, jangan membebani dengan banyak kegiatan sekaligus.</div></li>
+    <li><div><b>Minta ibu mengulang</b>Ibu mempraktikkan sendiri, kader memberi pujian dan memperbaiki seperlunya. Tanyakan kapan di rumah kegiatan itu bisa dilakukan.</div></li>
+    <li><div><b>Catat dan jadwalkan</b>Catat kegiatan yang diajarkan, tanggal kunjungan berikutnya, dan rujuk ke Puskesmas bila ada tanda bahaya.</div></li>
+  </ol>
+</section>
+
+<section id="stimulasi">
+  <h2>Panduan stimulasi menurut usia koreksi</h2>
+  <p class="lead">Lakukan saat bayi terjaga, tenang, dan kenyang, sekitar 5 sampai 10 menit, beberapa kali sehari. Hentikan bila bayi rewel, menangis, atau tampak lelah.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="box" id="panel" role="tabpanel" aria-live="polite"></div>
+  <div class="safe"><b>Keselamatan.</b> Tidurkan bayi telentang. Posisi tengkurap hanya saat bayi terjaga dan selalu diawasi. Jauhkan benda kecil yang bisa tertelan. Cuci tangan sebelum menyentuh bayi.</div>
+</section>
+
+<section id="video">
+  <h2>Video demonstrasi</h2>
+  <p class="lead">Animasi untuk dilihat bersama ibu. Teks di layar sudah menjelaskan langkahnya, jadi aman diputar tanpa suara.</p>
+  <div class="stack">
+    <div class="box stack"><h3>Peragaan stimulasi sensorik dan motorik</h3>
+      <video controls playsinline preload="metadata" src="media/peragaan.mp4" aria-label="Video peragaan stimulasi sensorik dan motorik"></video>
+      <p class="note" style="margin:0">Sentuhan lembut, tatap wajah, kenali tekstur, gerak tangan dan kaki, tengkurap sebentar, meraih mainan.</p></div>
+    <div class="box stack"><h3>Pengertian BBLR dan usia koreksi</h3>
+      <video controls playsinline preload="metadata" src="media/penjelasan.mp4" aria-label="Video penjelasan BBLR dan cara menghitung usia koreksi"></video>
+      <p class="note" style="margin:0">Batas berat lahir, rumus usia koreksi dengan contoh, dan pesan keselamatan.</p></div>
+  </div>
+</section>
+
+<section id="rujuk">
+  <div class="alert">
+    <h2>Rujuk ke Puskesmas bila ada</h2>
+    <p>Kader tidak mendiagnosis. Bila menemukan salah satu hal ini, sarankan ibu membawa bayi ke Puskesmas atau fasilitas kesehatan hari itu juga:</p>
+    <ul>
+      <li>Napas cepat atau sesak, bibir atau kulit membiru, demam atau badan teraba dingin</li>
+      <li>Tidak mau menyusu atau sangat lemah, kejang</li>
+      <li>Tubuh sangat kaku atau sangat lemas saat digendong</li>
+      <li>Tidak berkedip atau menoleh pada cahaya dan suara, tidak ada kontak mata</li>
+      <li>Berat badan tidak naik atau turun pada penimbangan berturut-turut</li>
+      <li>Belum mencapai tahap perkembangan pada Buku KIA untuk usia koreksinya</li>
+    </ul>
+  </div>
+</section>
+
+<section id="lembar">
+  <h2>Lembar penilaian diri kader</h2>
+  <p class="lead">Centang setelah sesi penyuluhan untuk melihat keterampilan mana yang perlu dilatih lagi. Centangan tersimpan di ponsel ini.</p>
+  <div class="box">
+    <div class="check" id="cek"></div>
+    <div class="score" id="skor" aria-live="polite"></div>
+    <p><button type="button" class="btn" id="reset" style="margin-top:12px">Kosongkan</button></p>
+  </div>
+</section>
+
+<section id="kuis">
+  <h2>Kuis cepat</h2>
+  <p class="lead">Enam soal untuk menguji pemahaman sebelum dan sesudah pelatihan.</p>
+  <div class="box" id="kuisbox"></div>
+  <div class="score" id="kskor" aria-live="polite"></div>
+</section>
+
+<footer>
+  <p style="text-align:center;color:var(--fg)"><b>Teman Tumbuh</b> | Media edukasi stimulasi sensorik dan motorik anak riwayat BBLR</p>
+  <p><b>Rujukan</b></p>
+  <ul>
+    <li>Kementerian Kesehatan RI, Buku KIA Khusus Bayi Kecil (usia koreksi, Perawatan Metode Kanguru, panduan perkembangan).</li>
+    <li>Kementerian Kesehatan RI, Pedoman Pelaksanaan Stimulasi, Deteksi, dan Intervensi Dini Tumbuh Kembang Anak (SDIDTK), 2021.</li>
+    <li>Kementerian Kesehatan RI, Pedoman Pelayanan Kesehatan BBLR dengan Perawatan Metode Kanguru.</li>
+  </ul>
+  <p>Media ini alat bantu edukasi, bukan pengganti pemeriksaan tenaga kesehatan.</p>
+</footer>
+</div>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('#menu a').forEach(x=>x.removeAttribute('aria-current'));a.setAttribute('aria-current','true');}));
+const AGES=[
+ {k:"0–3 bln",min:0,max:3,acts:[
+  {t:"s",n:"Sentuhan lembut dan kontak kulit",st:["Cuci tangan, hangatkan telapak tangan.","Dekap bayi kulit ke kulit di dada ibu atau ayah dengan kain penyangga (Perawatan Metode Kanguru).","Usap lembut lengan, tungkai, dan punggung sambil bicara pelan."],w:"Sentuhan membantu bayi tenang, menjaga suhu tubuh, dan melatih rasa raba."},
+  {t:"s",n:"Tatap wajah dan dengar suara",st:["Posisikan wajah ibu sekitar 20–30 cm dari wajah bayi.","Tersenyum, bicara, atau bernyanyi pelan.","Geser wajah ke kiri dan kanan perlahan agar mata bayi mengikuti."],w:"Melatih penglihatan, pendengaran, dan ikatan dengan ibu."},
+  {t:"m",n:"Gerakan tangan dan kaki",st:["Baringkan bayi telentang di alas yang rata.","Gerakkan lengan dan tungkai bergantian dengan pelan, seperti mengayuh.","Berhenti bila bayi menolak atau menegang."],w:"Mengenalkan gerak sendi dan otot tanpa memaksa."}]},
+ {k:"3–6 bln",min:3,max:6,acts:[
+  {t:"s",n:"Mainan bunyi dan warna",st:["Bunyikan kerincingan di samping telinga kiri lalu kanan.","Tunjukkan mainan berwarna kontras, geser perlahan.","Ajak bayi mencari sumber bunyi."],w:"Melatih pendengaran dan koordinasi mata."},
+  {t:"s",n:"Kenalkan tekstur",st:["Siapkan kain halus, kain berumbai, atau mainan karet yang bersih.","Sentuhkan ke telapak tangan dan kaki bayi satu per satu.","Sebutkan namanya: halus, lembut."],w:"Rangsang raba dari berbagai tekstur."},
+  {t:"m",n:"Tengkurap sebentar",st:["Saat bayi terjaga, tengkurapkan di alas rata, awasi terus.","Taruh mainan di depan agar bayi mengangkat kepala.","Mulai 1–2 menit, tambah bertahap sesuai toleransi."],w:"Menguatkan leher, bahu, dan punggung."},
+  {t:"m",n:"Meraih mainan",st:["Dekatkan mainan ringan di depan dada bayi.","Biarkan bayi meraih dan memegang.","Pujilah setiap usaha."],w:"Melatih koordinasi mata dan tangan."}]},
+ {k:"6–9 bln",min:6,max:9,acts:[
+  {t:"s",n:"Cilukba dan bernyanyi",st:["Tutup wajah dengan kain, lalu buka sambil berkata “ciluk… ba!”.","Ulangi dengan suara dan ekspresi berbeda."],w:"Melatih perhatian, pendengaran, dan interaksi."},
+  {t:"s",n:"Raba benda aman",st:["Beri benda bersih berbeda tekstur dan ukuran yang tidak mungkin tertelan.","Biarkan bayi memegang dan menjelajah dengan tangan.","Dampingi terus."],w:"Memperkaya pengalaman raba dan genggam."},
+  {t:"m",n:"Berguling dan duduk dibantu",st:["Pancing bayi berguling dengan mainan di sisi tubuhnya.","Bantu duduk dengan bantal penyangga di punggung.","Tambah waktu duduk pelan-pelan."],w:"Melatih keseimbangan badan."},
+  {t:"m",n:"Pindah mainan antar tangan",st:["Beri satu mainan, lalu tawarkan mainan kedua.","Tunjukkan cara memindahkan dari satu tangan ke tangan lain."],w:"Melatih motorik halus."}]},
+ {k:"9–12 bln",min:9,max:12,acts:[
+  {t:"s",n:"Tepuk tangan dan lagu gerak",st:["Duduk berhadapan, nyanyikan lagu sederhana sambil bertepuk tangan.","Ajak bayi menirukan gerakan."],w:"Menggabungkan pendengaran, penglihatan, dan gerak."},
+  {t:"m",n:"Merangkak dan berdiri berpegangan",st:["Letakkan mainan agak jauh agar bayi merangkak mendekat.","Sediakan perabot kokoh untuk berpegangan.","Siapkan lantai aman dan bebas benda tajam."],w:"Menguatkan tungkai dan melatih keseimbangan."},
+  {t:"m",n:"Memasukkan benda ke wadah",st:["Beri wadah besar dan mainan yang tidak bisa tertelan.","Tunjukkan cara memasukkan dan mengeluarkan.","Bayi diawasi sepanjang kegiatan."],w:"Melatih koordinasi mata dan tangan."}]},
+ {k:"12–24 bln",min:12,max:25,acts:[
+  {t:"s",n:"Main pasir, air, dan tekstur",st:["Siapkan baskom berisi air atau wadah bersih berisi beras atau pasir kinetik.","Biarkan anak menuang, meraup, dan merasakan.","Selalu awasi, jangan tinggalkan anak sendiri."],w:"Memperkaya rasa raba dan rasa ingin tahu."},
+  {t:"m",n:"Berjalan dan naik turun",st:["Gandeng anak berjalan di dalam rumah, lalu lepaskan bertahap.","Ajak menendang bola besar atau naik turun undakan rendah dengan dampingan."],w:"Melatih keseimbangan dan kekuatan kaki."},
+  {t:"m",n:"Menumpuk dan mencoret",st:["Beri balok besar, ajak menumpuk dua sampai tiga buah.","Beri krayon besar yang aman dan kertas untuk mencoret."],w:"Melatih motorik halus dan kreativitas."}]}
+];
+let cur=0;
+function tabs(){
+  const T=$("#tabs");T.innerHTML="";
+  AGES.forEach((a,i)=>{const b=document.createElement("button");b.type="button";b.textContent=a.k;b.setAttribute("role","tab");b.setAttribute("aria-selected",i===cur);b.onclick=()=>{cur=i;tabs();};T.appendChild(b);});
+  const a=AGES[cur];
+  $("#panel").innerHTML=a.acts.map(x=>`<div class="act"><span class="tag ${x.t}">${x.t==="s"?"Sensorik":"Motorik"}</span><h3>${x.n}</h3><ol>${x.st.map(s=>`<li>${s}</li>`).join("")}</ol><div class="why">${x.w}</div></div>`).join("");
+}
+tabs();
+$("#fk").addEventListener("submit",e=>{
+  e.preventDefault();
+  const r=$("#hasil");r.classList.add("on");
+  const d=$("#tgl").value,ga=parseInt($("#ga").value,10);
+  if(!d||!ga||ga<24||ga>42){r.innerHTML="Isi tanggal lahir dan usia kehamilan antara 24 dan 42 minggu.";return;}
+  const days=Math.floor((Date.now()-new Date(d+"T00:00:00").getTime())/864e5);
+  if(days<0){r.innerHTML="Tanggal lahir tidak boleh di masa depan.";return;}
+  const bln=days/30.4375;
+  if(ga>37){r.innerHTML=`<div class="big">Tidak perlu koreksi</div>Lahir cukup bulan (${ga} minggu). Gunakan usia sejak lahir: ${bln.toFixed(1)} bulan. Pilih tahap stimulasi sesuai usia tersebut.`;pick(bln);return;}
+  const kor=days-(40-ga)*7;
+  if(kor<0){r.innerHTML="Menurut perhitungan, bayi belum mencapai perkiraan hari lahir (usia koreksi masih di bawah nol). Mulailah dari tahap 0–3 bulan dan konsultasikan ke petugas kesehatan.";pick(0);return;}
+  if(kor/30.4375>24){r.innerHTML=`Usia sejak lahir ${bln.toFixed(1)} bulan. Usia koreksi hanya dipakai sampai 24 bulan, gunakan usia sejak lahir.`;pick(bln);return;}
+  const km=kor/30.4375;
+  r.innerHTML=`<div class="big">Usia koreksi ${km.toFixed(1)} bulan</div>Usia sejak lahir ${bln.toFixed(1)} bulan, lahir pada minggu ke-${ga} (selisih ${40-ga} minggu). Tahap stimulasi di bawah sudah disesuaikan. <a href="#stimulasi">Lihat panduan</a>`;
+  pick(km);
+});
+function pick(m){cur=AGES.findIndex(a=>m>=a.min&&m<a.max);if(cur<0)cur=AGES.length-1;tabs();}
+
+const SKILLS=["Meminta dan membaca Buku KIA atau Buku KBK","Menghitung usia koreksi dengan benar","Memilih kegiatan sesuai usia koreksi","Memperagakan satu kegiatan sensorik dengan benar","Memperagakan satu kegiatan motorik dengan benar","Meminta ibu mengulang peragaan","Menyebutkan pesan keselamatan (posisi tidur, benda kecil)","Mengenali tanda bahaya dan merujuk ke Puskesmas","Mencatat kegiatan dan jadwal kunjungan berikutnya"];
+let saved=[];try{saved=JSON.parse(localStorage.getItem("tt-cek")||"[]")}catch(e){}
+function renderCek(){
+  $("#cek").innerHTML=SKILLS.map((s,i)=>`<label for="c${i}"><input type="checkbox" id="c${i}" ${saved.includes(i)?"checked":""}><span>${s}</span></label>`).join("");
+  document.querySelectorAll("#cek input").forEach((el,i)=>el.onchange=()=>{saved=saved.filter(x=>x!==i);if(el.checked)saved.push(i);try{localStorage.setItem("tt-cek",JSON.stringify(saved))}catch(e){}skor();});
+  skor();
+}
+function skor(){const n=saved.length,t=SKILLS.length;$("#skor").textContent=`${n} dari ${t} keterampilan`+(n===t?" — lengkap, bagus!":n>=7?" — hampir lengkap.":" — lanjutkan berlatih.");}
+$("#reset").onclick=()=>{saved=[];try{localStorage.removeItem("tt-cek")}catch(e){}renderCek();};
+renderCek();
+
+const Q=[
+ {q:"Bayi lahir pada usia kehamilan 32 minggu, kini berumur 4 bulan sejak lahir. Berapa usia koreksinya?",o:["4 bulan","2 bulan","6 bulan"],a:1,f:"Selisih 40 − 32 = 8 minggu (±2 bulan). 4 bulan dikurangi 2 bulan = 2 bulan."},
+ {q:"Usia koreksi dipakai sampai anak berumur…",o:["6 bulan","12 bulan","24 bulan"],a:2,f:"Usia koreksi dipakai sampai 24 bulan."},
+ {q:"Posisi tengkurap bayi sebaiknya dilakukan…",o:["Saat bayi tidur malam","Saat bayi terjaga dan diawasi","Kapan saja tanpa pengawasan"],a:1,f:"Tengkurap hanya saat bayi terjaga dan diawasi. Tidur tetap telentang."},
+ {q:"Mana yang termasuk stimulasi sensorik?",o:["Mengayuhkan tungkai bayi","Mengenalkan kain bertekstur ke telapak tangan","Melatih bayi duduk dengan bantal"],a:1,f:"Mengenalkan tekstur melatih rasa raba (sensorik). Dua lainnya melatih motorik."},
+ {q:"Setelah memperagakan kegiatan, langkah kader berikutnya yang tepat adalah…",o:["Langsung pulang","Meminta ibu mengulang peragaan","Memberi lima kegiatan lagi"],a:1,f:"Meminta ibu mengulang memastikan ibu mampu melakukannya di rumah."},
+ {q:"Bayi BBLR tampak sesak dan bibirnya membiru. Tindakan kader?",o:["Lanjutkan stimulasi","Menunggu sampai kunjungan bulan depan","Segera sarankan dibawa ke Puskesmas"],a:2,f:"Ini tanda bahaya. Hentikan stimulasi dan rujuk segera."}
+];
+let ans={};
+function renderQ(){
+  $("#kuisbox").innerHTML=Q.map((x,i)=>`<div class="q"><p>${i+1}. ${x.q}</p>${x.o.map((o,j)=>`<button type="button" class="opt" data-q="${i}" data-o="${j}">${o}</button>`).join("")}<div class="fb" id="fb${i}"></div></div>`).join("");
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.q,j=+b.dataset.o;if(i in ans)return;
+    ans[i]=j;const ok=j===Q[i].a;
+    document.querySelectorAll(`.opt[data-q="${i}"]`).forEach(x=>{const k=+x.dataset.o;if(k===Q[i].a)x.classList.add("right");else if(k===j)x.classList.add("wrong");});
+    $("#fb"+i).textContent=(ok?"Benar. ":"Belum tepat. ")+Q[i].f;
+    if(Object.keys(ans).length===Q.length){const s=Q.filter((q,n)=>ans[n]===q.a).length;$("#kskor").innerHTML=`Skor: ${s} dari ${Q.length}. <button type="button" class="btn" id="ulang">Ulangi</button>`;$("#ulang").onclick=()=>{ans={};$("#kskor").textContent="";renderQ();};}
+  });
+}
+renderQ();
+</script>
+
+</body></html>
